@@ -5,8 +5,25 @@ import { customerrouter } from "./Customer/customer.route.js"
 const router=Router()
 const app = express()
 
+app.use(express.json());
+
 app.use(customerrouter)
 
+
+const book=[
+    {
+        "id":1,
+        "name":"sneha",
+
+    }
+]
+app.get('/',(req,res)=>{
+    res.send(book)
+})
+
+app.listen(5000,()=>{
+    console.log("server started")
+})
 
 const customer = [
     {

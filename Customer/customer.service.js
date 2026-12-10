@@ -1,7 +1,9 @@
 import customer from '../index.js'
-
-export const date = () => {
+import {  getdate, gettotalcustomer} from '../utils/db.js'
+//
+export const date =async () => {
     try {
+         const customer=await getdate()
         const date = new Date(Date.now()).toISOString().slice(0, 10)
         const temp = [
 
@@ -14,10 +16,11 @@ export const date = () => {
 
             temp.push(na.name) // true
         })
-        return temp
+        return  temp
     }
     catch (err) {
         console.log(err)
+        throw err
     }
 }
 
@@ -38,9 +41,7 @@ export const addCustomer = (name, total, Phone) => {
             "Phone": Phone
         }
 
-        if (customer.filter((cust) => cust.Phone === Phone).length > 0) {
-            return false
-        }
+        
 
 
         customer.push(temp);
@@ -52,13 +53,20 @@ export const addCustomer = (name, total, Phone) => {
 
     }
 }
-
-export const totalcust = () => {
-    return customer.length
+//
+export const totalcust = async() => {
+    return  gettotalcustomer
 }
+//
 
-export const custodata = (name) => {
+export const getcustomerbyname = async (name) => {
+    const temp = await collection.find({ name: name }).toArray();
+    return temp;
+};
+
+export const custodata = async(name) => {
     try {
+        const customer=await getcustomerbyname(name)
         const temp = [
 
         ]
