@@ -1,5 +1,4 @@
 import {addCustomer,custodata,update,deletecust} from "./customer.service.js"
-import { getdate,gettotalcustomer,getcustomerbyname ,addnewcustomer} from "../utils/db.js"
 
 
 export const dateController=async (req,res)=>{
@@ -9,7 +8,7 @@ export const dateController=async (req,res)=>{
 
 export const addCustomerController=async (req,res)=>{
      const { name, total, Phone } = req.body
-    const result=await addnewcustomer(name,total,Phone)
+    const result=await addCustomer(name,total,Phone)
     return res.send(result)
 
 }
@@ -21,22 +20,20 @@ export const totalcustController=async (req,res)=>{
 
 export const custodataController=async(req,res)=>{
     const {name}=req.body
-    const result= await getcustomerbyname(name)
+    const result= await custodata(name)
     return res.send(result)
 
 }
 
-export  const updateController=(req,res)=>{
-    const {Phone,id}=req.body
-    const result=update(Phone,id)
+export  const updateController=async(req,res)=>{
+    const {id,name,Rate,Last,Phone}=req.body
+    const result=await update(id,name,Rate,Last,Phone)
     return res.send(result)
-
-
 }
 
-export const deleteController=(req,res)=>{
-    const {Phone}=req.body
-    const result=deletecust(Phone)
+export const deleteController=async (req,res)=>{
+    const {id}=req.body
+    const result=deletecust(id)
     return res.send(result)
 }
 

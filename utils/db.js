@@ -34,6 +34,27 @@ const connectiondatabase=async()=>{
 
 export const addnewcustomer=async(name, total, Phone)=>{
     const temple=await gettotalcustomer()
-    const temp=await collection.insertOne({"id":temple.length+1,"name":name,"total":total,"Phone":Phone})
+    const temp=await collection.insertOne({"id":temple+1,"name":name,"total":total,"rate":80,"Phone":Phone,"Last":new Date()})
     return temp
+}
+
+export const updatecustomer=async(id,name,Rate,Last,Phone)=>{
+   const filter={"id":id}
+   const updateDocument={
+      $set:{
+         "name":name,
+         "Rate":Rate,
+         "Last":Last,
+         "Phone":Phone
+
+      }
+   
+   }
+   const res=await collection.updateOne(filter,updateDocument)
+   return res.modifiedCount
+
+}
+
+export const deletecustomer=async(id)=>{
+   return await collection.deleteOne({"id":id})
 }

@@ -1,5 +1,4 @@
-import customer from '../index.js'
-import {  getdate, gettotalcustomer} from '../utils/db.js'
+import {  getdate, gettotalcustomer,addnewcustomer,updatecustomer, deletecustomer} from '../utils/db.js'
 //
 export const date =async () => {
     try {
@@ -24,27 +23,17 @@ export const date =async () => {
     }
 }
 
-export const addCustomer = (name, total, Phone) => {
+export const addCustomer =async (name, total, Phone) => {
     try {
+       
         const date = new Date(Date.now()).toISOString().slice(0, 10)
 
         if (!/^[0-9]{10}$/.test(Phone)) {
             return false
         }
-        const temp =
-        {
-            "id": customer.length + 1,
-            "name": name,
-            "total": total,
-            "Rate": 80,
-            "Last": date,
-            "Phone": Phone
-        }
 
+         const cust=await addnewcustomer(name, total, Phone)
         
-
-
-        customer.push(temp);
 
         return true
     }
@@ -83,17 +72,9 @@ export const custodata = async(name) => {
     }
 }
 
-export const update = (Phone, id) => {
+export const update = async(id,name,Rate,Last,Phone) => {
     try {
-        const cust = customer.find((cust) => cust.id === id)
-        if (!cust) {
-            return false
-        }
-        if (cust) {
-            cust.Phone = Phone
-
-        }
-        return true
+        return await updatecustomer(id,name,Rate,Last,Phone)
     }
     catch (err) {
         console.log(err)
@@ -101,15 +82,9 @@ export const update = (Phone, id) => {
     }
 }
 
-export const deletecust = (Phone) => {
+export const deletecust = async(id) => {
     try {
-        const cust = customer.findIndex((cust) => cust.Phone === Phone)
-        if (cust === -1) {
-            return false
-        }
-
-        customer.splice(cust, 1);
-        return true;
+        return await deletecustomer(id)
     }
     catch (err) {
         console.log(err)
